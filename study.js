@@ -1,6 +1,6 @@
 const search = document.querySelector('#search');
 const searchStatus = document.querySelector('#search-status');
-const modules = Array.from(document.querySelectorAll('.module'));
+const modules = Array.from(document.querySelectorAll('article.module'));
 const checks = Array.from(document.querySelectorAll('[data-module]'));
 const links = Array.from(document.querySelectorAll('.modules a'));
 const progress = document.querySelector('#progress');
@@ -47,7 +47,7 @@ function filterModules() {
 
 function markLocation() {
   const target = document.getElementById(location.hash.slice(1));
-  const active = target?.closest('.module');
+  const active = target?.closest('article.module');
   if (active?.hidden) {
     search.value = '';
     filterModules();
