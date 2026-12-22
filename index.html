@@ -62,33 +62,77 @@
 
       <article id="m1" class="module">
         <div class="module-title"><span>01</span><h2>База данных</h2></div>
-        <p>Модель товара, её размеры и заказы связаны через справочники. Поступления и заказы меняют остатки в регистре.</p>
-        <h3>Порядок из методички</h3>
-        <ol>
-          <li>Открой пять книг с данными, построй ER-диаграмму. Укажи сущности, поля, ключи и связи. Сохрани исходник схемы и PDF.</li>
-          <li>По <code>Users_import.xlsx</code> создай перечисление <code>Роли</code> и справочник <code>Пользователи</code>. Значения — администратор, менеджер, авторизованный и неавторизованный пользователь. Наименование, фамилия, имя, отчество и логин — строки до 50 символов. Реквизит <code>Роли</code> — ссылка на перечисление.</li>
-          <li>По <code>Products_import.xlsx</code> создай перечисление <code>Категории</code> (мужская, женская и детская обувь) и справочники <code>Подкатегории</code>, <code>Производство</code>, <code>Фото</code>, <code>Товары</code>. У <code>Фото</code> добавь <code>Файл</code> типа <code>ХранилищеЗначения</code>.</li>
-          <li>По <code>Sizes_import.xlsx</code> создай справочник <code>Размеры</code>. Длина стандартного наименования — 25.</li>
-          <li>По <code>Orders_import.xlsx</code> создай документ <code>Заказы</code> с клиентом в шапке и позициями в табличной части <code>ТЧ_Заказы</code>.</li>
-          <li>По <code>Stock_Items_import.xlsx</code> создай <code>ВводНачальныхДанных</code> с табличной частью <code>ТЧ_Ввод</code>.</li>
-          <li>Создай регистр накопления <code>ДвижениеТоваров</code> вида «Остатки». Измерения — товар, производство и размер. Ресурс — целое количество. Отметь оба документа как регистраторы и настрой движения конструктором.</li>
-          <li>Создай четыре роли в <strong>Общие → Роли</strong>. Начни с прав администратора.</li>
-          <li>Нажми F7 и запусти «1С:Предприятие». Создай по одной записи для клиента, производства и подкатегории, один товар и два размера. Заполни поля товара по макету. Затем введи остатки по примеру ниже.</li>
-        </ol>
-        <div class="table-wrap">
-          <table><thead><tr><th>Объект</th><th>Поля</th></tr></thead><tbody>
-            <tr><th>Товары</th><td>Наименование 100. Ссылки на производство, категорию и подкатегорию. Описание 200, состав 150. Цена и базовая цена — число 10,2. Фото — строка без ограничения. СсылкаНаФото — ссылка на справочник Фото.</td></tr>
-            <tr><th>Заказы</th><td>Дата и номер уже есть. ФИО — ссылка на Пользователи. В строке — категория, товар, производство, размер, количество 10,0 и цена за единицу 10,2.</td></tr>
-            <tr><th>Начальные данные</th><td>В строке — товар, производство, размер, доступное количество 10,0.</td></tr>
-          </tbody></table>
-        </div>
-        <details open><summary>Как вручную проверить остаток</summary>
-          <p>В режиме «1С:Предприятие» открой <strong>Ввод начальных данных → Создать → Добавить</strong>. Выбери товар, его производство, размер 39 и количество 6. Нажми <strong>Провести и закрыть</strong>. Проведи заказ на две пары того же размера. В регистре останется четыре пары. Для другого размера создай отдельную строку.</p>
-        </details>
-        <details><summary>Дополнительно · импорт всех таблиц</summary>
-          <p>Сначала загружай пользователей, размеры и товары, затем остатки и историю заказов. В форме обработки удобно сделать выбор вида данных, путь к файлу и кнопку загрузки. Учитывай типы и пустые значения. Объединяй позиции с одним номером заказа в один документ, сохраняя исходные дату и цену. В официальных книгах 30 строк образуют 10 заказов.</p>
-          <p>Сохрани файл фото в реквизите <code>Файл</code> и заполни ссылку товара на этот элемент. Для отсутствующего фото используй <code>picture.png</code>. Повторная загрузка остатков не должна добавлять второй приход. В официальном образце импорт требуется. Учебная методичка выделяет полную обработку импорта как расширение.</p>
-        </details>
+        <nav class="schema-nav" aria-label="Объекты базы">
+          <a href="#enums">Перечисления</a>
+          <a href="#catalogs">Справочники</a>
+          <a href="#documents">Документы</a>
+          <a href="#register">Регистр накопления</a>
+        </nav>
+
+        <h3 id="enums">Перечисления</h3>
+        <table class="schema"><thead><tr><th scope="col">Имя</th><th scope="col">Значения</th></tr></thead><tbody>
+          <tr><th scope="row"><code>Роли</code></th><td><code>Администратор</code>, <code>Менеджер</code>, <code>АвторизованныйПользователь</code>, <code>НеавторизованныйПользователь</code></td></tr>
+          <tr><th scope="row"><code>Категории</code></th><td><code>МужскаяОбувь</code>, <code>ЖенскаяОбувь</code>, <code>ДетскаяОбувь</code></td></tr>
+        </tbody></table>
+
+        <h3 id="catalogs">Справочники</h3>
+        <table class="schema"><caption>Пользователи</caption><thead><tr><th scope="col">Реквизит</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>Наименование</code> <small>стандартный</small></th><td>Строка, 50 · полное ФИО</td></tr>
+          <tr><th scope="row"><code>Фамилия</code></th><td>Строка, 50</td></tr>
+          <tr><th scope="row"><code>Имя</code></th><td>Строка, 50</td></tr>
+          <tr><th scope="row"><code>Отчество</code></th><td>Строка, 50</td></tr>
+          <tr><th scope="row"><code>Логин</code></th><td>Строка, 50</td></tr>
+          <tr><th scope="row"><code>Роли</code></th><td><code>ПеречислениеСсылка.Роли</code></td></tr>
+        </tbody></table>
+        <table class="schema"><caption>Подкатегории, Производство и Размеры</caption><thead><tr><th scope="col">Справочник</th><th scope="col">Стандартное Наименование</th></tr></thead><tbody>
+          <tr><th scope="row"><code>Подкатегории</code></th><td>Строка, 50</td></tr>
+          <tr><th scope="row"><code>Производство</code></th><td>Строка, 50</td></tr>
+          <tr><th scope="row"><code>Размеры</code></th><td>Строка, 25</td></tr>
+        </tbody></table>
+        <table class="schema"><caption>Фото</caption><thead><tr><th scope="col">Реквизит</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>Наименование</code> <small>стандартный</small></th><td>Строка, 25</td></tr>
+          <tr><th scope="row"><code>Файл</code></th><td><code>ХранилищеЗначения</code></td></tr>
+        </tbody></table>
+        <table class="schema"><caption>Товары</caption><thead><tr><th scope="col">Реквизит</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>Наименование</code> <small>стандартный</small></th><td>Строка, 100</td></tr>
+          <tr><th scope="row"><code>Производство</code></th><td><code>СправочникСсылка.Производство</code></td></tr>
+          <tr><th scope="row"><code>Категория</code></th><td><code>ПеречислениеСсылка.Категории</code></td></tr>
+          <tr><th scope="row"><code>Подкатегория</code></th><td><code>СправочникСсылка.Подкатегории</code></td></tr>
+          <tr><th scope="row"><code>Описание</code></th><td>Строка, 200 · многострочный режим</td></tr>
+          <tr><th scope="row"><code>Состав</code></th><td>Строка, 150</td></tr>
+          <tr><th scope="row"><code>Цена</code></th><td>Число, длина 10, точность 2</td></tr>
+          <tr><th scope="row"><code>БазоваяЦена</code></th><td>Число, длина 10, точность 2</td></tr>
+          <tr><th scope="row"><code>Фото</code></th><td>Строка, неограниченная длина</td></tr>
+          <tr><th scope="row"><code>СсылкаНаФото</code></th><td><code>СправочникСсылка.Фото</code></td></tr>
+        </tbody></table>
+
+        <h3 id="documents">Документы</h3>
+        <table class="schema"><caption>Заказы · шапка</caption><thead><tr><th scope="col">Реквизит</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>ФИО</code></th><td><code>СправочникСсылка.Пользователи</code></td></tr>
+        </tbody></table>
+        <table class="schema"><caption>Заказы · табличная часть ТЧ_Заказы</caption><thead><tr><th scope="col">Реквизит</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>Категория</code></th><td><code>ПеречислениеСсылка.Категории</code></td></tr>
+          <tr><th scope="row"><code>НаименованиеТовара</code></th><td><code>СправочникСсылка.Товары</code></td></tr>
+          <tr><th scope="row"><code>Производство</code></th><td><code>СправочникСсылка.Производство</code></td></tr>
+          <tr><th scope="row"><code>Размер</code></th><td><code>СправочникСсылка.Размеры</code></td></tr>
+          <tr><th scope="row"><code>Количество</code></th><td>Число, длина 10, точность 0</td></tr>
+          <tr><th scope="row"><code>ЦенаЗаЕдиницу</code></th><td>Число, длина 10, точность 2</td></tr>
+        </tbody></table>
+        <table class="schema"><caption>ВводНачальныхДанных · табличная часть ТЧ_Ввод</caption><thead><tr><th scope="col">Реквизит</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>НаименованиеТоваров</code></th><td><code>СправочникСсылка.Товары</code></td></tr>
+          <tr><th scope="row"><code>Производство</code></th><td><code>СправочникСсылка.Производство</code></td></tr>
+          <tr><th scope="row"><code>Размер</code></th><td><code>СправочникСсылка.Размеры</code></td></tr>
+          <tr><th scope="row"><code>ДоступноеКоличество</code></th><td>Число, длина 10, точность 0</td></tr>
+        </tbody></table>
+
+        <h3 id="register">Регистр накопления</h3>
+        <table class="schema"><caption>ДвижениеТоваров · вид «Остатки»</caption><thead><tr><th scope="col">Поле</th><th scope="col">Тип</th></tr></thead><tbody>
+          <tr><th scope="row"><code>НаименованиеТовара</code> <small>измерение</small></th><td><code>СправочникСсылка.Товары</code></td></tr>
+          <tr><th scope="row"><code>Производство</code> <small>измерение</small></th><td><code>СправочникСсылка.Производство</code></td></tr>
+          <tr><th scope="row"><code>Размер</code> <small>измерение</small></th><td><code>СправочникСсылка.Размеры</code></td></tr>
+          <tr><th scope="row"><code>Количество</code> <small>ресурс</small></th><td>Число, длина 10, точность 0</td></tr>
+          <tr><th scope="row">Регистраторы</th><td><code>ВводНачальныхДанных</code> → приход<br><code>Заказы</code> → расход</td></tr>
+        </tbody></table>
         <label class="done"><input type="checkbox" data-module="m1"> Проверил приход и расход</label>
       </article>
 

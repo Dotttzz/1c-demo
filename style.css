@@ -121,6 +121,12 @@ pre code { overflow-wrap: normal; }
 table { border-collapse: collapse; width: 100%; min-width: 430px; font-size: .92rem; }
 th,td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .6rem .65rem; }
 thead th { background: #e9eee2; }
+.schema-nav { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-top: .9rem; }
+.schema { min-width: 0; table-layout: fixed; margin-bottom: .85rem; }
+.schema caption { text-align: left; font-weight: 750; padding: .5rem 0; }
+.schema th:first-child { width: 43%; }
+.schema th,.schema td { overflow-wrap: anywhere; padding: .45rem .55rem; }
+.schema small { display: block; font-weight: 400; color: var(--muted); }
 details { border-bottom: 1px solid var(--line); padding: .65rem 0; margin-top: .4rem; }
 summary { cursor: pointer; color: var(--accent); font-weight: 750; }
 .done { display: flex; align-items: center; gap: .6rem; margin-top: 1.25rem; font-weight: 700; cursor: pointer; }
